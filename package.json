@@ -1,0 +1,60 @@
+{
+  "name": "wiim2mqtt",
+  "version": "0.1.0",
+  "description": "Interface between WiiM (LinkPlay) audio streamers and MQTT, with Home Assistant discovery",
+  "type": "module",
+  "main": "index.js",
+  "preferGlobal": true,
+  "bin": {
+    "wiim2mqtt": "index.js"
+  },
+  "files": [
+    "index.js",
+    "config.js",
+    "lib/"
+  ],
+  "engines": {
+    "node": "^20.19 || ^22.12 || >=24"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write . && eslint --fix .",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hobbyquaker/wiim2mqtt.git"
+  },
+  "keywords": [
+    "mqtt",
+    "smarthome",
+    "mqtt-smarthome",
+    "home-automation",
+    "home-assistant",
+    "wiim",
+    "linkplay",
+    "upnp",
+    "audio",
+    "streamer"
+  ],
+  "author": "Sebastian Raff <hobbyquaker@gmail.com> (https://hobbyquaker.github.io)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/hobbyquaker/wiim2mqtt/issues"
+  },
+  "homepage": "https://github.com/hobbyquaker/wiim2mqtt",
+  "dependencies": {
+    "fast-xml-parser": "^4.5.0",
+    "mqtt": "^5.5.0",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^10.0.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.0.0"
+  }
+}

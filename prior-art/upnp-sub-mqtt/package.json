@@ -1,0 +1,37 @@
+{
+  "name": "upnp-sub-mqtt",
+  "version": "3.3.1",
+  "description": "Upnp Subscription to MQTT bridge",
+  "main": "app.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bazwilliams/upnp-sub-mqtt.git"
+  },
+  "bin": {
+    "upnp-sub-mqtt": "./app.js"
+  },
+  "scripts": {
+    "start": "node ./app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Barry John Williams <barry@bjw.me.uk>",
+  "license": "MIT",
+  "keywords": [
+    "mqtt",
+    "upnp",
+    "subscription",
+    "iot",
+    "event"
+  ],
+  "dependencies": {
+    "async": "^1.5.2",
+    "commander": "^2.9.0",
+    "fast-xml-parser": "^4.5.0",
+    "mqtt": "^1.14.1",
+    "node-upnp-ssdp": "^0.1.1",
+    "node-upnp-subscription": "^1.0.6",
+    "parsexmlresponse": "0.0.5",
+    "winston": "^3.17.0",
+    "xml2js": "^0.4.17"
+  }
+}

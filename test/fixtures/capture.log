@@ -1,0 +1,407 @@
+{
+  "address": "172.16.23.189",
+  "apiUrl": "https://172.16.23.189",
+  "date": "2026-08-22T12:44:26.689Z",
+  "api": {
+    "getStatusEx": {
+      "language": "de-DE",
+      "ssid": "WiiM Pro Plus-F338",
+      "hideSSID": "0",
+      "firmware": "Linkplay.4.8.814734",
+      "build": "release",
+      "project": "WiiM_Pro_Plus",
+      "priv_prj": "WiiM_Pro_Plus",
+      "project_build_name": "WiiM_Pro_Plus",
+      "Release": "20260423",
+      "FW_Release_version": "",
+      "PCB_version": "2",
+      "cast_enable": 1,
+      "cast_usage_report": 1,
+      "group": "0",
+      "wmrm_version": "4.3",
+      "wmrm_sub_ver": "7",
+      "wmrm_capability": 63,
+      "expired": "0",
+      "internet": "1",
+      "uuid": "FF98FCDE3BE947484F08ACF8",
+      "MAC": "C0:F5:35:79:F3:38",
+      "BTMAC": "c0:f5:35:79:f3:39",
+      "InitialConfiguration": "1",
+      "AP_MAC": "C2:F5:35:79:B3:38",
+      "date": "2026:08:22",
+      "time": "12:44:26",
+      "netstat": "0",
+      "essid": "",
+      "apcli0": "0.0.0.0",
+      "eth0": "172.16.23.189",
+      "eth2": "0.0.0.0",
+      "ETH_MAC": "00:22:6C:2F:11:55",
+      "hardware": "AmlogicA113",
+      "ota_api_ver": "3.0",
+      "VersionUpdate": "1",
+      "NewVer": "Linkplay.4.8.826752",
+      "mcu_ver": "0",
+      "mcu_ver_new": "0",
+      "update_check_count": "60",
+      "BleRemote_update_checked_counter": "59",
+      "ra0": "10.10.10.254",
+      "temp_uuid": "EE698F3C6B7663EC",
+      "cap1": "0x40000400",
+      "capability": "0x20084808",
+      "languages": "0x11ec",
+      "prompt_status": "1",
+      "alexa_ver": "20180604",
+      "alexa_beta_enable": "0",
+      "alexa_force_beta_cfg": "0",
+      "dsp_ver": "",
+      "ModuleColorNumber": "0",
+      "ModuleColorString": "",
+      "ble_active": "0",
+      "dsp_ver_new": "",
+      "uboot_verinfo": "",
+      "kernel_verinfo": "#1 SMP PREEMPT Wed Jul 9 10:56:01 CST 2025",
+      "silence_ota_flag": "0",
+      "ota_interface_ver": "2.0",
+      "streams_all": "0xedf33fd",
+      "streams": "0xedf33fd",
+      "region": "unknown",
+      "volume_control": "0",
+      "external": "0x0",
+      "preset_key": "12",
+      "plm_support": "0x700016",
+      "mqtt_support": "1",
+      "lbc_support": "0",
+      "WifiChannel": "0",
+      "RSSI": "0",
+      "BSSID": "",
+      "wlanSnr": "0",
+      "wlanNoise": "0",
+      "wlanFreq": "0",
+      "wlanDataRate": "0",
+      "battery": "0",
+      "battery_percent": "0",
+      "securemode": "1",
+      "upnp_version": "1005",
+      "upnp_uuid": "uuid:FF98FCDE-3BE9-4748-4F08-ACF8FF98FCDE",
+      "uart_pass_port": "0",
+      "communication_port": "8819",
+      "web_firmware_update_hide": "0",
+      "new_tunein_preset_and_alarm": "1",
+      "new_iheart_podcast": "1",
+      "tidal_version": "2.0",
+      "service_version": "1.0",
+      "HiFiSRC_version": "1.1",
+      "EQ_support": "Eq10HP_ver_2.0",
+      "EQVersion": "4.3",
+      "audio_channel_config": "1.0",
+      "app_timezone_id": "Europe/Berlin",
+      "avs_timezone_id": "Europe/Berlin",
+      "tz_info_ver": "1.0",
+      "tz": "1.0",
+      "max_volume": "100",
+      "power_mode": "-1",
+      "security": "https/2.0",
+      "security_version": "3.0",
+      "security_capabilities": {
+        "ver": "1.0",
+        "aes_ver": "1.0"
+      },
+      "public_https_version": "1.0",
+      "BleRemoteControl": "1",
+      "BleRemoteConnected": "1",
+      "BleRemoteException": "0",
+      "BleRemoteVersion": "0054",
+      "BleRemoteBatterylevel": "100",
+      "BleRemote_has_new": "0",
+      "BleRemoteNewVersion": "",
+      "BleRemoteRSSI": "-76",
+      "BleRemote_power_status": "0",
+      "BleRemote_dev_state": "normal",
+      "autoSenseVersion": "1.0",
+      "audiocast": "1",
+      "set_play_mode_enable": "1",
+      "set_play_mode_gain": "1",
+      "privacy_mode": "0",
+      "DeviceName": "Hobbyraum-WiiM",
+      "GroupName": "Hobbyraum-WiiM"
+    },
+    "getPlayerStatus": {
+      "type": "0",
+      "ch": "0",
+      "mode": "10",
+      "loop": "4",
+      "eq": "0",
+      "vendor": "Prime",
+      "status": "play",
+      "curpos": "43878",
+      "offset_pts": "43878",
+      "totlen": "0",
+      "Title": "54617573656E6420546174746F6F73205B4578706C696369745D",
+      "Artist": "5369646F",
+      "Album": "4B726F6E6A7577656C656E205B4578706C696369745D",
+      "alarmflag": "0",
+      "plicount": "107",
+      "plicurr": "22",
+      "vol": "16",
+      "mute": "0"
+    },
+    "getMetaInfo": {
+      "metaData": {
+        "album": "Kronjuwelen [Explicit]",
+        "title": "Tausend Tattoos [Explicit]",
+        "subtitle": "unknow",
+        "artist": "Sido",
+        "albumArtURI": "https://m.media-amazon.com/images/I/51cRecHU3oL.jpg",
+        "sampleRate": "44100",
+        "bitDepth": "16",
+        "bitRate": "1073",
+        "trackId": "B07JQBMJ7X"
+      }
+    },
+    "getPresetInfo": {
+      "preset_num": 3,
+      "preset_list": [
+        {
+          "number": 1,
+          "name": "Soundcloud",
+          "url": "unknow",
+          "source": "SoundCloud",
+          "picurl": "unknow"
+        },
+        {
+          "number": 2,
+          "name": "papa",
+          "url": "unknow",
+          "source": "Prime",
+          "picurl": "https://m.media-amazon.com/images/I/61WN1gjk+IL._US2290_BL50_BG34,34,34_CLa%7C2290,2290%7C61WN1gjk+IL.jpg,81s92Q7y7yL.jpg,911Qt6nFfML.jpg,71HBN8j7KUL.jpg%7C0,0,2290,2290+0,0,1145,1145+1145,0,1145,1145+0,1145,1145,1145+1145,1145,1145,1145.jpg"
+        },
+        {
+          "number": 3,
+          "name": "egoFM",
+          "url": "unknow",
+          "source": "newTuneIn",
+          "picurl": "http://cdn-profiles.tunein.com/s96182/images/logog.png?t=637822969780000000"
+        }
+      ]
+    },
+    "multiroom:getSlaveList": {
+      "slaves": 0,
+      "wmrm_version": "4.3",
+      "surround": 0,
+      "group_type": -1
+    },
+    "EQGetStat": {
+      "error": "EFAILED",
+      "message": "EQGetStat: device answered \"Failed\""
+    },
+    "EQGetList": [
+      "Flat",
+      "Acoustic",
+      "Bass Booster",
+      "Bass Reducer",
+      "Classical",
+      "Dance",
+      "Deep",
+      "Electronic",
+      "Game",
+      "Hip-Hop",
+      "Jazz",
+      "Latin",
+      "Loudness",
+      "Lounge",
+      "Movie",
+      "Piano",
+      "Pop",
+      "R&B",
+      "Rock",
+      "Small Speakers",
+      "Spoken Word",
+      "Treble Booster",
+      "Treble Reducer",
+      "Vocal Booster"
+    ],
+    "getNewAudioOutputHardwareMode": {
+      "hardware": "2",
+      "source": "0",
+      "audiocast": "0"
+    },
+    "getShutdown": "0",
+    "getPlayerStatus (decoded)": {
+      "status": "play",
+      "mode": 10,
+      "loop": 4,
+      "eq": 0,
+      "curpos": 43888,
+      "totlen": 0,
+      "plicount": 107,
+      "plicurr": 22,
+      "vol": 16,
+      "mute": false,
+      "type": 0,
+      "title": "Tausend Tattoos [Explicit]",
+      "artist": "Sido",
+      "album": "Kronjuwelen [Explicit]"
+    }
+  },
+  "upnp": {
+    "description": {
+      "udn": "uuid:FF98FCDE-3BE9-4748-4F08-ACF8FF98FCDE",
+      "friendlyName": "Hobbyraum-WiiM",
+      "model": "WiiM Pro Plus Receiver",
+      "manufacturer": "Linkplay Technology Inc.",
+      "deviceType": "urn:schemas-upnp-org:device:MediaRenderer:1",
+      "services": {
+        "AVTransport": {
+          "serviceType": "urn:schemas-upnp-org:service:AVTransport:1",
+          "serviceId": "urn:upnp-org:serviceId:AVTransport",
+          "controlURL": "http://172.16.23.189:49152/upnp/control/rendertransport1",
+          "eventSubURL": "http://172.16.23.189:49152/upnp/event/rendertransport1"
+        },
+        "ConnectionManager": {
+          "serviceType": "urn:schemas-upnp-org:service:ConnectionManager:1",
+          "serviceId": "urn:upnp-org:serviceId:ConnectionManager",
+          "controlURL": "http://172.16.23.189:49152/upnp/control/renderconnmgr1",
+          "eventSubURL": "http://172.16.23.189:49152/upnp/event/renderconnmgr1"
+        },
+        "RenderingControl": {
+          "serviceType": "urn:schemas-upnp-org:service:RenderingControl:1",
+          "serviceId": "urn:upnp-org:serviceId:RenderingControl",
+          "controlURL": "http://172.16.23.189:49152/upnp/control/rendercontrol1",
+          "eventSubURL": "http://172.16.23.189:49152/upnp/event/rendercontrol1"
+        },
+        "PlayQueue": {
+          "serviceType": "urn:schemas-wiimu-com:service:PlayQueue:1",
+          "serviceId": "urn:wiimu-com:serviceId:PlayQueue",
+          "controlURL": "http://172.16.23.189:49152/upnp/control/PlayQueue1",
+          "eventSubURL": "http://172.16.23.189:49152/upnp/event/PlayQueue1"
+        },
+        "QPlay": {
+          "serviceType": "urn:schemas-tencent-com:service:QPlay:1",
+          "serviceId": "urn:tencent-com:serviceId:QPlay",
+          "controlURL": "http://172.16.23.189:49152/upnp/control/QPlay1",
+          "eventSubURL": "http://172.16.23.189:49152/upnp/event/QPlay1"
+        }
+      }
+    },
+    "GetInfoEx": {
+      "transportState": "PLAYING",
+      "status": "OK",
+      "track": "22",
+      "duration": "00:03:25",
+      "position": "00:00:43",
+      "metadata": "<?xml version=\"1.0\"?>\n<DIDL-Lite xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\" xmlns:song=\"www.wiimu.com/song/\" xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\">\n<upnp:class>object.item.audioItem.musicTrack</upnp:class>\n<item id=\"0\">\n<song:subid>21</song:subid>\n<song:description></song:description>\n<song:skiplimit>0</song:skiplimit>\n<song:id>B07JQBMJ7X</song:id>\n<song:like>0</song:like>\n<song:singerid>0</song:singerid>\n<song:albumid>22</song:albumid>\n<res protocolInfo=\"http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_OP=01;\" duration=\"205000\">wiimu_search://../../../catalog/tracks/B07JQBMJ7X/</res>\n<dc:title>Tausend Tattoos [Explicit]</dc:title>\n<dc:creator>Sido</dc:creator>\n<upnp:artist>Sido</upnp:artist>\n<upnp:album>Kronjuwelen [Explicit]</upnp:album>\n<upnp:thumbRating>unknown</upnp:thumbRating>\n<upnp:ratingURI>unknown</upnp:ratingURI>\n<upnp:albumArtURI>https://m.media-amazon.com/images/I/51cRecHU3oL.jpg</upnp:albumArtURI>\n<song:rate_hz>44100</song:rate_hz>\n<song:format_s>16</song:format_s>\n<song:actualQuality>HD</song:actualQuality>\n<song:bitrate>1073</song:bitrate>\n</item>\n</DIDL-Lite>",
+      "uri": "https://d17vo8z6jop21h.cloudfront.net/api/DashDrm.mpd?dmid=200000305062359&ld=true&sd=true&hd=true&uhd=true&3d=false&ra360=false&ac4=false&mhm1=false&zaz=true&v=opus_flac_e&drm=wv&r=013835b6-1da8-4125-9b0c-8cdca97ee368&rgn=EU&dtype=A3NNT89L5AR8GB",
+      "loopMode": "4",
+      "playMedium": "SONGLIST-NETWORK",
+      "trackSource": "Prime",
+      "volume": "16",
+      "mute": "0",
+      "slaveList": "{ \"slaves\": 0, \"wmrm_version\": \"4.3\", \"surround\": 0, \"group_type\": -1 }",
+      "raw": {
+        "CurrentTransportState": "PLAYING",
+        "CurrentTransportStatus": "OK",
+        "CurrentSpeed": "1",
+        "Track": "22",
+        "TrackDuration": "00:03:25",
+        "TrackMetaData": "<?xml version=\"1.0\"?>\n<DIDL-Lite xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\" xmlns:song=\"www.wiimu.com/song/\" xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\">\n<upnp:class>object.item.audioItem.musicTrack</upnp:class>\n<item id=\"0\">\n<song:subid>21</song:subid>\n<song:description></song:description>\n<song:skiplimit>0</song:skiplimit>\n<song:id>B07JQBMJ7X</song:id>\n<song:like>0</song:like>\n<song:singerid>0</song:singerid>\n<song:albumid>22</song:albumid>\n<res protocolInfo=\"http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_OP=01;\" duration=\"205000\">wiimu_search://../../../catalog/tracks/B07JQBMJ7X/</res>\n<dc:title>Tausend Tattoos [Explicit]</dc:title>\n<dc:creator>Sido</dc:creator>\n<upnp:artist>Sido</upnp:artist>\n<upnp:album>Kronjuwelen [Explicit]</upnp:album>\n<upnp:thumbRating>unknown</upnp:thumbRating>\n<upnp:ratingURI>unknown</upnp:ratingURI>\n<upnp:albumArtURI>https://m.media-amazon.com/images/I/51cRecHU3oL.jpg</upnp:albumArtURI>\n<song:rate_hz>44100</song:rate_hz>\n<song:format_s>16</song:format_s>\n<song:actualQuality>HD</song:actualQuality>\n<song:bitrate>1073</song:bitrate>\n</item>\n</DIDL-Lite>",
+        "TrackURI": "https://d17vo8z6jop21h.cloudfront.net/api/DashDrm.mpd?dmid=200000305062359&ld=true&sd=true&hd=true&uhd=true&3d=false&ra360=false&ac4=false&mhm1=false&zaz=true&v=opus_flac_e&drm=wv&r=013835b6-1da8-4125-9b0c-8cdca97ee368&rgn=EU&dtype=A3NNT89L5AR8GB",
+        "RelTime": "00:00:43",
+        "AbsTime": "NOT_IMPLEMENTED",
+        "RelCount": "2147483647",
+        "AbsCount": "2147483647",
+        "CurrentVolume": "16",
+        "CurrentMute": "0",
+        "CurrentChannel": "0",
+        "LoopMode": "4",
+        "PlayType": "10",
+        "SlaveFlag": "0",
+        "MasterUUID": "",
+        "SlaveList": "{ \"slaves\": 0, \"wmrm_version\": \"4.3\", \"surround\": 0, \"group_type\": -1 }",
+        "PlayMedium": "SONGLIST-NETWORK",
+        "TrackSource": "Prime",
+        "InternetAccess": "1",
+        "VerUpdateFlag": "1",
+        "VerUpdateStatus": "40",
+        "BatteryFlag": "0",
+        "BatteryPercent": "0",
+        "AlarmFlag": "0",
+        "TimeStamp": "209586038",
+        "SubNum": "2",
+        "SpotifyActive": "0"
+      }
+    },
+    "GetKeyMapping": {
+      "maxNumber": 21,
+      "presets": [
+        {
+          "number": 1,
+          "name": "Soundcloud_#~2025-01-25 23:15:21",
+          "source": "SoundCloud",
+          "pic": "",
+          "url": ""
+        },
+        {
+          "number": 2,
+          "name": "papa_#~2024-11-30 21:11:15",
+          "source": "Prime",
+          "pic": "https://m.media-amazon.com/images/I/61WN1gjk+IL._US2290_BL50_BG34,34,34_CLa%7C2290,2290%7C61WN1gjk+IL.jpg,81s92Q7y7yL.jpg,911Qt6nFfML.jpg,71HBN8j7KUL.jpg%7C0,0,2290,2290+0,0,1145,1145+1145,0,1145,1145+0,1145,1145,1145+1145,1145,1145,1145.jpg",
+          "url": ""
+        },
+        {
+          "number": 3,
+          "name": "egoFM_#~2024-11-30 21:27:26",
+          "source": "newTuneIn",
+          "pic": "http://cdn-profiles.tunein.com/s96182/images/logog.png?t=637822969780000000",
+          "url": ""
+        }
+      ]
+    },
+    "GetMediaInfo": {
+      "NrTracks": "107",
+      "MediaDuration": "00:03:25",
+      "CurrentURI": "https://d17vo8z6jop21h.cloudfront.net/api/DashDrm.mpd?dmid=200000305062359&ld=true&sd=true&hd=true&uhd=true&3d=false&ra360=false&ac4=false&mhm1=false&zaz=true&v=opus_flac_e&drm=wv&r=013835b6-1da8-4125-9b0c-8cdca97ee368&rgn=EU&dtype=A3NNT89L5AR8GB",
+      "CurrentURIMetaData": "<?xml version=\"1.0\"?>\n<DIDL-Lite xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\" xmlns:song=\"www.wiimu.com/song/\" xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\">\n<upnp:class>object.item.audioItem.musicTrack</upnp:class>\n<item id=\"0\">\n<song:subid>21</song:subid>\n<song:description></song:description>\n<song:skiplimit>0</song:skiplimit>\n<song:id>B07JQBMJ7X</song:id>\n<song:like>0</song:like>\n<song:singerid>0</song:singerid>\n<song:albumid>22</song:albumid>\n<res protocolInfo=\"http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_OP=01;\" duration=\"205000\">wiimu_search://../../../catalog/tracks/B07JQBMJ7X/</res>\n<dc:title>Tausend Tattoos [Explicit]</dc:title>\n<dc:creator>Sido</dc:creator>\n<upnp:artist>Sido</upnp:artist>\n<upnp:album>Kronjuwelen [Explicit]</upnp:album>\n<upnp:thumbRating>unknown</upnp:thumbRating>\n<upnp:ratingURI>unknown</upnp:ratingURI>\n<upnp:albumArtURI>https://m.media-amazon.com/images/I/51cRecHU3oL.jpg</upnp:albumArtURI>\n<song:rate_hz>44100</song:rate_hz>\n<song:format_s>16</song:format_s>\n<song:actualQuality>HD</song:actualQuality>\n<song:bitrate>1073</song:bitrate>\n</item>\n</DIDL-Lite>",
+      "NextURI": "",
+      "NextURIMetaData": "",
+      "TrackSource": "Prime",
+      "PlayMedium": "SONGLIST-NETWORK",
+      "RecordMedium": "NOT_IMPLEMENTED",
+      "WriteStatus": "NOT_IMPLEMENTED"
+    },
+    "GetTransportInfo": {
+      "CurrentTransportState": "PLAYING",
+      "CurrentTransportStatus": "OK",
+      "CurrentSpeed": "1"
+    },
+    "GetPositionInfo": {
+      "Track": "22",
+      "TrackDuration": "00:03:25",
+      "TrackMetaData": "<?xml version=\"1.0\"?>\n<DIDL-Lite xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\" xmlns:song=\"www.wiimu.com/song/\" xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\">\n<upnp:class>object.item.audioItem.musicTrack</upnp:class>\n<item id=\"0\">\n<song:subid>21</song:subid>\n<song:description></song:description>\n<song:skiplimit>0</song:skiplimit>\n<song:id>B07JQBMJ7X</song:id>\n<song:like>0</song:like>\n<song:singerid>0</song:singerid>\n<song:albumid>22</song:albumid>\n<res protocolInfo=\"http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_OP=01;\" duration=\"205000\">wiimu_search://../../../catalog/tracks/B07JQBMJ7X/</res>\n<dc:title>Tausend Tattoos [Explicit]</dc:title>\n<dc:creator>Sido</dc:creator>\n<upnp:artist>Sido</upnp:artist>\n<upnp:album>Kronjuwelen [Explicit]</upnp:album>\n<upnp:thumbRating>unknown</upnp:thumbRating>\n<upnp:ratingURI>unknown</upnp:ratingURI>\n<upnp:albumArtURI>https://m.media-amazon.com/images/I/51cRecHU3oL.jpg</upnp:albumArtURI>\n<song:rate_hz>44100</song:rate_hz>\n<song:format_s>16</song:format_s>\n<song:actualQuality>HD</song:actualQuality>\n<song:bitrate>1073</song:bitrate>\n</item>\n</DIDL-Lite>",
+      "TrackURI": "https://d17vo8z6jop21h.cloudfront.net/api/DashDrm.mpd?dmid=200000305062359&ld=true&sd=true&hd=true&uhd=true&3d=false&ra360=false&ac4=false&mhm1=false&zaz=true&v=opus_flac_e&drm=wv&r=013835b6-1da8-4125-9b0c-8cdca97ee368&rgn=EU&dtype=A3NNT89L5AR8GB",
+      "RelTime": "00:00:43",
+      "AbsTime": "NOT_IMPLEMENTED",
+      "RelCount": "2147483647",
+      "AbsCount": "2147483647"
+    },
+    "GetVolume": {
+      "CurrentVolume": "16"
+    },
+    "events": [
+      {
+        "at": "2026-08-22T12:44:26.896Z",
+        "service": "AVTransport",
+        "raw": "<?xml version='1.0' encoding='UTF-8' ?>\r\n<e:propertyset xmlns:e=\"urn:schemas-upnp-org:event-1-0\">\r\n  <e:property>\r\n    <LastChange>&lt;Event xmlns=&quot;urn:schemas-upnp-org:metadata-1-0/AVT/&quot;&gt;\r\n&lt;InstanceID val=&quot;0&quot;&gt;\r\n&lt;TransportState val=&quot;PLAYING&quot;/&gt;\r\n&lt;TransportStatus val=&quot;OK&quot;/&gt;\r\n&lt;NumberOfTracks val=&quot;107&quot;/&gt;\r\n&lt;CurrentTrack val=&quot;22&quot;/&gt;\r\n&lt;CurrentTrackDuration val=&quot;00:03:25&quot;/&gt;\r\n&lt;CurrentMediaDuration val=&quot;00:03:25&quot;/&gt;\r\n&lt;CurrentTrackURI val=&quot;https://d17vo8z6jop21h.cloudfront.net/api/DashDrm.mpd?dmid=200000305062359&amp;amp;ld=true&amp;amp;sd=true&amp;amp;hd=true&amp;amp;uhd=true&amp;amp;3d=false&amp;amp;ra360=false&amp;amp;ac4=false&amp;amp;mhm1=false&amp;amp;zaz=true&amp;amp;v=opus_flac_e&amp;amp;drm=wv&amp;amp;r=013835b6-1da8-4125-9b0c-8cdca97ee368&amp;amp;rgn=EU&amp;amp;dtype=A3NNT89L5AR8GB&quot;/&gt;\r\n&lt;AVTransportURI val=&quot;https://d17vo8z6jop21h.cloudfront.net/api/DashDrm.mpd?dmid=200000305062359&amp;amp;ld=true&amp;amp;sd=true&amp;amp;hd=true&amp;amp;uhd=true&amp;amp;3d=false&amp;amp;ra360=false&amp;amp;ac4=false&amp;amp;mhm1=false&amp;amp;zaz=true&amp;amp;v=opus_flac_e&amp;amp;drm=wv&amp;amp;r=013835b6-1da8-4125-9b0c-8cdca97ee368&amp;amp;rgn=EU&amp;amp;dtype=A3NNT89L5AR8GB&quot;/&gt;\r\n&lt;CurrentTrackMetaData val=&quot;&amp;lt;?xml version=&amp;quot;1.0&amp;quot;?&amp;gt;\r\n&amp;lt;DIDL-Lite xmlns:dc=&amp;quot;http://purl.org/dc/elements/1.1/&amp;quot; xmlns:upnp=&amp;quot;urn:schemas-upnp-org:metadata-1-0/upnp/&amp;quot; xmlns:song=&amp;quot;www.wiimu.com/song/&amp;quot; xmlns=&amp;quot;urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/&amp;quot;&amp;gt;\r\n&amp;lt;upnp:class&amp;gt;object.item.audioItem.musicTrack&amp;lt;/upnp:class&amp;gt;\r\n&amp;lt;item id=&amp;quot;0&amp;quot;&amp;gt;\r\n&amp;lt;song:subid&amp;gt;21&amp;lt;/song:subid&amp;gt;\r\n&amp;lt;song:description&amp;gt;&amp;lt;/song:description&amp;gt;\r\n&amp;lt;song:skiplimit&amp;gt;0&amp;lt;/song:skiplimit&amp;gt;\r\n&amp;lt;song:id&amp;gt;B07JQBMJ7X&amp;lt;/song:id&amp;gt;\r\n&amp;lt;song:like&amp;gt;0&amp;lt;/song:like&amp;gt;\r\n&amp;lt;song:singerid&amp;gt;0&amp;lt;/song:singerid&amp;gt;\r\n&amp;lt;song:albumid&amp;gt;22&amp;lt;/song:albumid&amp;gt;\r\n&amp;lt;res protocolInfo=&amp;quot;http-get:*:audio/mpeg:DLNA.ORG_PN=MP3;DLNA.ORG_OP=01;&amp;quot; duration=&amp;quot;205000&amp;quot;&amp;gt;wiimu_search://../../../catalog/tracks/B07JQBMJ7X/&amp;lt;/res&amp;gt;\r\n&amp;lt;dc:title&amp;gt;Tausend Tattoos [Explicit]&amp;lt;/dc:title&amp;gt;\r\n&amp;lt;dc:creator&amp;gt;Sido&amp;lt;/dc:creator&amp;gt;\r\n&amp;lt;upnp:artist&amp;gt;Sido&amp;lt;/upnp:artist&amp;gt;\r\n&amp;lt;upnp:album&amp;gt;Kronjuwelen [Explicit]&amp;lt;/upnp:album&amp;gt;\r\n&amp;lt;upnp:thumbRating&amp;gt;unknown&amp;lt;/upnp:thumbRating&amp;gt;\r\n&amp;lt;upnp:ratingURI&amp;gt;unknown&amp;lt;/upnp:ratingURI&amp;gt;\r\n&amp;lt;upnp:albumArtURI&amp;gt;https://m.media-amazon.com/images/I/51cRecHU3oL.jpg&amp;lt;/upnp:albumArtURI&amp;gt;\r\n&amp;lt;song:rate_hz&amp;gt;44100&amp;lt;/song:rate_hz&amp;gt;\r\n&amp;lt;song:format_s&amp;gt;16&amp;lt;/song:format_s&amp;gt;\r\n&amp;lt;song:actualQuality&amp;gt;HD&amp;lt;/song:actualQuality&amp;gt;\r\n&amp;lt;song:bitrate&amp;gt;1073&amp;lt;/song:bitrate&amp;gt;\r\n&amp;lt;/item&amp;gt;\r\n&amp;lt;/DIDL-Lite&amp;gt;\r\n&quot;/&gt;\r\n&lt;PlaybackStorageMedium val=&quot;SONGLIST-NETWORK&quot;/&gt;\r\n&lt;PossiblePlaybackStorageMedia val=&quot;NONE,STATION-NETWORK,SONGLIST-NETWORK,SONGLIST-LOCAL,SONGLIST-LOCAL_TF,THIRD-DLNA,AIRPLAY,UNKNOWN&quot;/&gt;\r\n&lt;PossibleRecordStorageMedia val=&quot;NOT_IMPLEMENTED&quot;/&gt;\r\n&lt;RecordStorageMedium val=&quot;NOT_IMPLEMENTED&quot;/&gt;\r\n&lt;CurrentPlayMode val=&quot;NORMAL&quot;/&gt;\r\n&lt;TransportPlaySpeed val=&quot;1&quot;/&gt;\r\n&lt;RecordMediumWriteStatus val=&quot;NOT_IMPLEMENTED&quot;/&gt;\r\n&lt;CurrentRecordQualityMode val=&quot;NOT_IMPLEMENTED&quot;/&gt;\r\n&lt;PossibleRecordQualityModes val=&quot;NOT_IMPLEMENTED&quot;/&gt;\r\n&lt;RelativeTimePosition val=&quot;00:00:43&quot;/&gt;\r\n&lt;AbsoluteTimePosition val=&quot;NOT_IMPLEMENTED&quot;/&gt;\r\n&lt;RelativeCounterPosition val=&quot;-1&quot;/&gt;\r\n&lt;AbsoluteCounterPosition val=&quot;-1&quot;/&gt;\r\n&lt;CurrentTransportActions val=&quot;Stop,Seek,X_DLNA_SeekTime,Pause&quot;/&gt;\r\n&lt;/InstanceID&gt;\r\n&lt;/Event&gt;</LastChange>\r\n</e:property>\r\n</e:propertyset>\r\n\r"
+      },
+      {
+        "at": "2026-08-22T12:44:26.898Z",
+        "service": "RenderingControl",
+        "raw": "<?xml version='1.0' encoding='UTF-8' ?>\r\n<e:propertyset xmlns:e=\"urn:schemas-upnp-org:event-1-0\">\r\n  <e:property>\r\n    <LastChange>&lt;Event xmlns=&quot;urn:schemas-upnp-org:metadata-1-0/RCS/&quot;&gt;\r\n  &lt;InstanceID val=&quot;0&quot;&gt;\r\n  &lt;Mute channel=&quot;Master&quot; val=&quot;0&quot;/&gt;\r\n  &lt;Channel channel=&quot;Master&quot; val=&quot;0&quot;/&gt;\r\n  &lt;Equaluzer channel=&quot;Master&quot; val=&quot;0&quot;/&gt;\r\n  &lt;Volume channel=&quot;Master&quot; val=&quot;16&quot;/&gt;\r\n  &lt;PresetNameList val=&quot;FactoryDefaults&quot;/&gt;\r\n  &lt;/InstanceID&gt;\r\n&lt;/Event&gt;</LastChange>\r\n</e:property>\r\n</e:propertyset>\r\n\r"
+      },
+      {
+        "at": "2026-08-22T12:44:26.900Z",
+        "service": "PlayQueue",
+        "raw": "<?xml version='1.0' encoding='UTF-8' ?>\r\n<e:propertyset xmlns:e=\"urn:schemas-upnp-org:event-1-0\">\r\n  <e:property>\r\n    <LastChange>&lt;Event xmlns=&quot;urn:schemas-wiimu-com:metadata-1-0/PlayQueue/&quot;&gt;&lt;QueueID val=&quot;0&quot;&gt;&lt;/QueueID&gt;&lt;/Event&gt;</LastChange>\r\n</e:property>\r\n</e:propertyset>\r\n\r"
+      }
+    ]
+  }
+}
