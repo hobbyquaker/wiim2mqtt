@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.1 — 2026-08-22
+
+First published release (0.1.0 was never published).
 
 Initial release. Replaces the Node-RED flows + `upnp-sub-mqtt` setup kept in `prior-art/`.
 
