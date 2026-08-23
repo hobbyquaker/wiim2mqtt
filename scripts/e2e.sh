@@ -48,7 +48,7 @@ pub wiim/set/preset 99
 pub wiim/set/seek 42
 pub wiim/set/cmd getStatusEx
 pub wiim/set/unknown_item 1
-pub wiim/get/presets ''
+pub wiim/set/refresh presets
 pub wiim/set ''
 sleep 3
 

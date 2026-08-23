@@ -8,4 +8,5 @@ node_modules
 eslint.config.js
 test
 scripts
+prior-art
 deploy.sh

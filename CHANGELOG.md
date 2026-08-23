@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.0.0
+
+wiim2mqtt now runs on [mqtt-interfaces-core](https://github.com/hobbyquaker/mqtt-interfaces-core)
+(mqtt-smarthome spec 2.x), like the other adapters of the fleet. Status and set items are
+unchanged; see "Upgrading from 0.1" in the README.
+
+### Breaking
+
+- Status payloads are `{val, ts, lc}` JSON by default (`--no-json-payloads` for plain values).
+  `album_art_data` stays raw bytes.
+- `<name>/get/<what>` is gone; an explicit refresh is `<name>/set/refresh` with the same payload
+  (`status`, `presets`, `device`, `group`, `metadata`; empty = `status`). The core subscribes to
+  `set/#` and `maintenance/set/+` only.
+- `<name>/info` follows the core convention (`name`, `version`, `spec`, `node`, `host`, `pid`,
+  `started`, `maintenance`, plus `address`, `api` and the `device` block); `uptime` and the
+  one-minute re-publish are gone — it is re-published when the device facts change.
+- `--probe` is removed (it would have shown up as an instance option in the config schema);
+  `node scripts/dump.js <address>` prints the device identity and much more.
+- `--address` is always required; `--api-url` only overrides the derived `https://<address>`.
+- The systemd template unit is the core's (shared `/etc/mqtt-interfaces/broker.env`, state
+  directory `/var/lib/wiim2mqtt/<name>`, `Restart=always`): re-run `--install` once per
+  instance. The env file and the per-instance callback port are kept.
+
+### Added
+
+- `<name>/maintenance/set/loglevel` and `…/restart` (`--no-maintenance` disables).
+- `--config-schema` (JSON Schema of the options, `x-env`/`x-secret`), `--mqtt-client-id-prefix`,
+  `--mqtt-tls-ca`, `MQTT_URL`/`MQTT_USERNAME`/`MQTT_PASSWORD`/`MQTT_TLS_CA` fallback variables,
+  the `mqttInterfaces` package field and the `mqtt-interfaces` keyword — everything she's
+  Services page needs to list, install, configure and restart instances.
+- `--upnp-port` and `--callback-port` are range-checked.
+- Tests: config schema, CLI (`--config-schema`, `--help`, validation), installer port assignment,
+  payload conventions.
+
+### Changed
+
+- `lib/payload.js`, `lib/log.js` and the MQTT/CLI/installer code are replaced by the core;
+  `mqtt` and `yargs` are no longer direct dependencies (`fast-xml-parser` stays).
+- Home Assistant discovery is built with the core's `entity()`; device id and unique ids are
+  unchanged.
+- `deploy.sh` runs the tests first and ships `file:` dependencies (an unreleased core checkout).
+
 ## 0.1.1 — 2026-08-22
 
 First published release (0.1.0 was never published).

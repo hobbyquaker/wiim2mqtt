@@ -5,13 +5,21 @@ the same LinkPlay platform), following the
 [mqtt-smarthome](https://github.com/mqtt-smarthome/mqtt-smarthome) architecture and the
 `xyz2mqtt` fleet conventions of
 [lgsb2mqtt](https://github.com/hobbyquaker/lgsb2mqtt) 1.0 (pilot) and
-[lgtv2mqtt](https://github.com/hobbyquaker/lgtv2mqtt) 2.0 (template for this repo).
+[lgtv2mqtt](https://github.com/hobbyquaker/lgtv2mqtt) 2.0 (template for the 0.1 code base).
+Since **1.0.0** the shared part (config, MQTT, `{val, ts, lc}` payloads, `info` /
+`maintenance` topics, discovery publishing, installer, logging) comes from
+[mqtt-interfaces-core](https://github.com/hobbyquaker/mqtt-interfaces-core); this adapter is
+left with the device protocol (`lib/api.js`, `lib/upnp.js`, `lib/didl.js`, `lib/device.js`),
+the item table (`lib/commands.js`) and the entity map (`lib/hadiscovery.js`).
 
-The **fleet-wide plan** and decisions D-1 … D-12 live in the
-[lgsb2mqtt ROADMAP](https://github.com/hobbyquaker/lgsb2mqtt/blob/master/ROADMAP.md);
-lgtv2mqtt's are T-n. This file uses **W-n** for wiim2mqtt decisions and continues the
-fleet open-question numbering at **OQ-30+**. Status 2026-08-22: OQ-30/31/32/33/34/36/37/38
-are decided (→ W-9 … W-16); the remaining OQs (§6) do not block 0.1.0.
+The **fleet-wide plan** and decisions D-1 … D-13 live in the mqtt-interfaces master roadmap
+(mirrored in the [lgsb2mqtt ROADMAP](https://github.com/hobbyquaker/lgsb2mqtt/blob/master/ROADMAP.md));
+lgtv2mqtt's are T-n, the core's C-n. This file uses **W-n** for wiim2mqtt decisions and
+continues the fleet open-question numbering at **OQ-30+**. Status 2026-08-26: 1.0.0 (core
+port) done; the remaining OQs (§6) are open.
+
+Where §3 below still describes the 0.1 implementation of something the core now provides,
+the core's README is authoritative; the affected sections carry a _1.0.0_ note.
 
 Contents: 1 prior-art analysis · 2 device facts · 3 implementation spec · 4 decisions ·
 5 milestones / build order · 6 open questions.
@@ -139,34 +147,38 @@ vol:<0-100>|mute:<0|1>|loopmode:<n>|switchmode:<src>}`, `MCUKeyShortClick:<n>`
 
 ## 3. Implementation spec
 
-### 3.1 Repository layout (copy of lgtv2mqtt 2.0, W-3)
+### 3.1 Repository layout (core adapter skeleton, W-3 → W-18)
 
 ```
-index.js            wiring: MQTT, set/get dispatch, Device lifecycle, discovery, shutdown
-config.js           yargs, env prefix WIIM2MQTT_, camelCased export
+index.js            createAdapter() + the WiiM part: Device events → pubStatus, set dispatch, info extras
+config.js           OPTIONS + check() on top of the core's parseConfig(); env prefix WIIM2MQTT_
 lib/api.js          HttpApi — HTTPS client for httpapi.asp
 lib/upnp.js         UpnpClient — description, SOAP actions, GENA subscriptions, listener
 lib/didl.js         pure parsers: LastChange, DIDL-Lite/JSON metadata → normalised track
 lib/device.js       Device — orchestrates api+upnp+poll+health → normalised state events
-lib/commands.js     pure: set/<item> → api/upnp action; enum tables; validation
-lib/hadiscovery.js  buildDiscovery() (device-based HA discovery)
-lib/payload.js      parsePayload, toBoolean, toVolume, StatusTracker   (verbatim lgtv2mqtt)
-lib/log.js          journald-aware logger                              (verbatim, prefix WIIM2MQTT_)
-lib/install.js      --install/--uninstall systemd template unit        (verbatim, SERVICE='wiim2mqtt')
-test/*.test.js      node:test, one file per lib module + index integration with mocks
+lib/commands.js     pure: set/<item> → api/upnp action; enum tables; validation; refresh targets
+lib/hadiscovery.js  discoveryModel() (device block + entity map via the core's entity())
+lib/install.js      core installer (createInstaller) + per-instance callback port (beforeStart)
+test/*.test.js      node:test, one file per lib module + config schema + cli (spawns index.js)
 scripts/mock-wiim.js fake WiiM (httpapi.asp + UPnP description/SOAP/GENA) for tests & e2e
 scripts/dump.js     read-only dump of a real device (api + upnp) for issue reports
 scripts/e2e.sh      mock-wiim + throwaway mosquitto smoke test
 scripts/live.sh     run against a real device via a throwaway broker
-Dockerfile, deploy.sh, .github/workflows/{ci,release}.yml, eslint.config.js,
-AGENTS.md (+CLAUDE.md → @AGENTS.md), CHANGELOG.md, README.md, LICENSE
+Dockerfile, deploy.sh, .github/workflows/{ci,release}.yml, .github/release-notes.js,
+eslint.config.js, AGENTS.md (+CLAUDE.md → @AGENTS.md), CHANGELOG.md, README.md, LICENSE
 ```
 
-Dependencies (runtime): `mqtt` ^5, `yargs` ^17, `fast-xml-parser` ^4 (lenient XML;
-the only new one). Dev: eslint, prettier, `@eslint/js`, `globals`,
+Dependencies (runtime): `mqtt-interfaces-core` ^0.6.1 (brings `mqtt`, `yargs`),
+`fast-xml-parser` ^4 (lenient XML). Dev: eslint, prettier, `@eslint/js`, `globals`,
 `eslint-config-prettier`. Node `^20.19 || ^22.12 || >=24`, `"type": "module"`.
+`lib/payload.js`, `lib/log.js` and the hand-written installer of 0.1 are gone (core).
 
 ### 3.2 `config.js` — options
+
+_1.0.0: the shared options (`mqtt-*`, `name`, `json-payloads` — now **on** by default,
+`ha-*`, `maintenance`, `verbosity`, `install`/`uninstall`, `config-schema`) come from the
+core; `address` is `demandOption`, `probe` is gone, the ranges are enforced by `check()`.
+The table is the 0.1 design._
 
 | option                           | alias         | type    | default                           | description                                                                              |
 | -------------------------------- | ------------- | ------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -189,9 +201,8 @@ the only new one). Dev: eslint, prettier, `@eslint/js`, `globals`,
 | `install`, `uninstall`           |               | boolean |                                   | systemd template unit `wiim2mqtt@<name>`                                                 |
 | `probe`                          |               | boolean |                                   | print `getStatusEx` essentials (name, model, firmware, uuid, mac, ip) as JSON and exit   |
 
-Every option also as `WIIM2MQTT_<OPTION>` (yargs `.env('WIIM2MQTT')`), `.strict()`,
-`.example()`s and `.epilog` as in lgtv2mqtt. Fleet B-3 (`MQTT_URL` fallback) is added
-when the spec fixes it, not now.
+Every option also as `WIIM2MQTT_<OPTION>`; the unprefixed `MQTT_URL`, `MQTT_USERNAME`,
+`MQTT_PASSWORD`, `MQTT_TLS_CA` are the fallback (fleet B-3, via the core since 1.0.0).
 
 ### 3.3 `lib/api.js` — `HttpApi`
 
@@ -353,8 +364,9 @@ or `{upnp: ['PlayQueue', 'PlayQueueWithIndex', {...}]}` or `{error: 'reason'}`:
 Deferred to 0.2.0 (user scope decision, see §5): `eq`, `eq_preset`, `output`,
 `sleep_timer`, `led`, `max_volume`, `device_name`.
 
-`get/<item>`: `get/status` → full re-seed; `get/presets`, `get/device`, `get/group`,
-`get/metadata` → the corresponding refresh; unknown → `warn`.
+`set/refresh` (1.0.0; was `get/<item>` in 0.1): payload `status` (default) → re-seed of
+the playback state; `presets`, `device`, `group`, `metadata` → the corresponding refresh;
+unknown → `warn`. The core subscribes to `set/#` and `maintenance/set/+` only.
 
 ### 3.7 `lib/device.js` — `Device` (state orchestration)
 
@@ -428,16 +440,19 @@ adds an `image` entity with `image_topic`.
 
 ### 3.8 `index.js` — MQTT
 
-Same structure as lgtv2mqtt 2.0 index.js: `mqtt.connect` with LWT `connected 0`,
-username/password, `clientId = name`; on connect publish `connected`, `info`,
-re-publish all status via `StatusTracker`, subscribe `<name>/set/#`, `<name>/get/#`;
-`message` → `parsePayload` → `commandFor` → `api.command()`/`upnp.action()` → log result
-(`warn` with topic, payload, reason on failure) → `device.verify(verify)`; `SIGINT`/
-`SIGTERM` → `device.stop()`, `connected 0`, `mqtt.end()`.
+_1.0.0:_ `createAdapter({pkg, config, deviceLabel: 'wiim', info, discovery, discoveryTriggers,
+onSet, onMqttConnect, onShutdown})` from the core owns the broker connection, LWT,
+`connected`, retained status (`StatusTracker`, `{val, ts, lc}`), `info`, the maintenance
+topics, discovery (re)publishing and shutdown. index.js wires `Device` events into
+`setDeviceConnected()` / `pubStatus()`, handles `set/<item>` (`refresh`, raw `cmd`,
+`commandFor()` → `device.command()` → `device.verify()`; rejections are logged by the core
+at `warn`) and publishes `album_art_data` as raw bytes on `adapter.mqtt` (re-sent after a
+reconnect).
 
-`<name>/info` (retained JSON): `{name, version, node, uptime, host, pid, address,
-device: {name, model, firmware, uuid, mac, ip, upnp: 'events'|'polling'|'off'}}`,
-republished every 60 s (uptime) like the siblings.
+`<name>/info` (retained JSON): the core fields (`name`, `version`, `spec`, `node`, `host`,
+`pid`, `started`, `maintenance`) plus `address`, `api` and
+`device: {name, model, firmware, uuid, mac, ip, upnp: 'events'|'polling'|'off'}`; re-published
+(coalesced) when those device facts change — no `uptime`, no periodic re-publish.
 
 ### 3.9 Topics (retained unless noted; snake_case, T-9)
 
@@ -460,7 +475,8 @@ republished every 60 s (uptime) like the siblings.
 | `cmd_result`                                                                        | string               | —            | not retained, `--raw-set` only                                                                           |
 
 Set-only: `volume_up`, `volume_down`, `play`, `pause`, `stop`, `next`, `prev`, `toggle`,
-`seek`, `preset`, `join`, `leave`, `ungroup`, `kick`, `reboot`, `cmd`.
+`seek`, `preset`, `join`, `leave`, `ungroup`, `kick`, `reboot`, `refresh`, `cmd`.
+Plus the core's `<name>/info` and `<name>/maintenance/set/{loglevel,restart}` (1.0.0).
 
 ### 3.10 Home Assistant discovery (`lib/hadiscovery.js`)
 
@@ -484,14 +500,17 @@ Re-publish triggers (`DISCOVERY_TRIGGERS`): `source_list`, `preset_list`, `model
 
 ### 3.11 `--install` (lib/install.js)
 
-Identical to lgtv2mqtt except `SERVICE = 'wiim2mqtt'`, no key dir, and: if
-`--callback-port` is not given, `--install` writes `WIIM2MQTT_CALLBACK_PORT=<49200 +
-instance index>` (first free from the installed instances) into the env file so
-firewall rules are stable (W-9). The unit keeps `SyslogIdentifier=wiim2mqtt@%i`.
+_1.0.0:_ the core's `createInstaller()` (template unit `wiim2mqtt@<name>`,
+`/etc/wiim2mqtt/<name>.env`, shared `/etc/mqtt-interfaces/broker.env`,
+`/var/lib/wiim2mqtt/<name>`, `Restart=always`, hardening). wiim2mqtt adds a `beforeStart`
+hook: if `--callback-port` is not given (and upnp is on), the instance keeps the port from
+its existing env file or gets the first free one from 49200 upwards
+(`WIIM2MQTT_CALLBACK_PORT`) so firewall rules are stable (W-9).
 
 ### 3.12 Logging
 
-`lib/log.js` verbatim (`WIIM2MQTT_LOG_FORMAT`). Prefixes: `mqtt >`/`mqtt <`,
+The core logger (`adapter.log`; journald-aware, `WIIM2MQTT_LOG_FORMAT`, runtime level via
+`maintenance/set/loglevel`) — passed into `HttpApi`, `UpnpClient` and `Device`. Prefixes: `mqtt >`/`mqtt <`,
 `api >`/`api <`, `upnp >`/`upnp <` (SOAP + GENA), all at `debug`. Fleet rules: device
 unreachable = `warn` once + recovery `info` with downtime; subscription loss/regain the
 same; every failed `set` = `warn` with topic, payload, reason; `error` only for config/
@@ -512,7 +531,11 @@ broker auth. Unknown event variables / metadata keys → `debug`, never a failur
 - `test/device.test.js`: scheduler and health state machine with fake timers, seeding,
   clearing rules, position interpolation, verify-after-set.
 - `test/commands.test.js`: every row of §3.6, enum round-trips (`LOOP` ↔ `LOOPMODE_SET`).
-- `test/hadiscovery.test.js`, `payload`, `log`, `install` as in lgtv2mqtt.
+- `test/hadiscovery.test.js` (`discoveryModel()` + the core's `devicePayload()`),
+  `test/install.test.js` (unit/env file through the core, callback port assignment),
+  `test/config.test.js` (options, env precedence, `MQTT_*` fallback, JSON Schema),
+  `test/cli.test.js` (spawns `index.js --config-schema` / `--help` / invalid options),
+  `test/payload.test.js` (the core's payload conventions index.js relies on).
 - `scripts/e2e.sh`: mock-wiim + mosquitto container; assert `connected 2`, status seed,
   `set/volume` → `status/volume`, subscription renewal, shutdown `connected 0`.
 
@@ -528,25 +551,26 @@ what users attach to issues (OQ-35/OQ-42) and what `test/fixtures/` is built fro
 
 ## 4. Decisions
 
-| ID   | Decision                                                                                                                                                                                                                                                                             |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| W-1  | **Hybrid transport**: UPnP GENA events primary state source; HTTPS API for all commands, seed/fallback polling and everything UPnP lacks. HTTP-only misses Spotify metadata and lags; UPnP-only lacks EQ/output/presets/device info and dies silently.                               |
-| W-2  | **No third-party UPnP library**: GENA + the few SOAP actions are implemented on `node:http`; XML via `fast-xml-parser` (lenient). The prior-art libs are unmaintained and caused the failures.                                                                                       |
-| W-3  | **lgtv2mqtt 2.0 twin** (T-8): ESM, node ≥20.19, `mqtt` ^5, `yargs` ^17, eslint + prettier, `node:test`; `lib/{payload,log,install,hadiscovery}.js` copied and kept in sync. Third core-lib extraction candidate.                                                                     |
-| W-4  | **Normalised vocabulary** on friendly topics (`play_state`, `source`, `repeat`/`shuffle`, `output`); raw `mode`/`loop` numbers and UPnP strings never leak. Raw passthrough only via `--raw-set`.                                                                                    |
-| W-5  | **Position interpolated locally**, published not retained at `--position-interval` (0 = off); `duration`/`position`/`seek` in seconds.                                                                                                                                               |
-| W-6  | ~~Multiroom v1 local-only~~ → superseded by W-12.                                                                                                                                                                                                                                    |
-| W-7  | **HA discovery** = entity bundle (§3.10); MQTT-media-player payload once fleet OQ-17/22 is decided.                                                                                                                                                                                  |
-| W-8  | → W-10.                                                                                                                                                                                                                                                                              |
-| W-9  | **Callback (OQ-30)**: host auto-detected via a connected UDP socket, `--callback-host` override; port ephemeral, `--callback-port` to pin, `--install` writes a deterministic port; missing initial NOTIFY within 30 s → one `warn`, polling mode, keep retrying with backoff.       |
-| W-10 | **`connected` (OQ-32)**: `2` = HTTP API reachable. UPnP health is the separate item `status/upnp` (`events                                                                                                                                                                           | polling | off`); HA availability does not flap on subscription renewals. |
-| W-11 | **Polling (OQ-31)**: pywiim-style adaptive — events healthy: `getPlayerStatus` 30 s, `getStatusEx` 60 s; unhealthy/`--no-upnp`: `--poll-interval` (1 s) playing, 5 s idle; `getMetaInfo` on track change. Misses detected by comparing poll vs event state force a re-subscribe.     |
-| W-12 | **Multiroom (OQ-33)**: a slave instance polls its master's API directly and mirrors the master's track/play items onto its own topics; `join`/`leave`/`ungroup`/`kick` issued to whichever device the API requires. No cross-instance MQTT coupling. `join` by instance name: OQ-43. |
-| W-13 | **Album art (OQ-34)**: `album_art` URL as reported; `--album-art-data` additionally publishes the bytes retained on `status/album_art_data` for HA `image`/displays. No resizing, no HTTP proxy.                                                                                     |
-| W-14 | **Presets (OQ-36)**: `set/preset` accepts 1..`preset_max` (from `GetKeyMapping.MaxNumber`, fallback 12) or a name from `preset_list`; `MCUKeyShortClick:<n>` for all of them (verify 13–20 on the Pro, see §5).                                                                      |
-| W-15 | **Verify after set (OQ-37)**: every successful set schedules a targeted re-read of the `verify` items 500 ms later; if the value did not change, `warn` ("set had no effect"). The re-read value is published like any poll result.                                                  |
-| W-16 | **Clearing (OQ-38)**: track items cleared on `play_state = stopped` and on `source` change; kept while paused.                                                                                                                                                                       |
-| W-17 | **0.1.0 scope**: items in §3.9 incl. presets 1–20 and multiroom status/commands. EQ, audio output, sleep timer, LED, max volume, device name, queue control → 0.2.0. `--api-url` ships in 0.1.0 (it is a five-line escape hatch, no auto-probe, no non-WiiM support claims).         |
+| ID   | Decision                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| W-1  | **Hybrid transport**: UPnP GENA events primary state source; HTTPS API for all commands, seed/fallback polling and everything UPnP lacks. HTTP-only misses Spotify metadata and lags; UPnP-only lacks EQ/output/presets/device info and dies silently.                                                                                                                                                   |
+| W-2  | **No third-party UPnP library**: GENA + the few SOAP actions are implemented on `node:http`; XML via `fast-xml-parser` (lenient). The prior-art libs are unmaintained and caused the failures.                                                                                                                                                                                                           |
+| W-3  | **lgtv2mqtt 2.0 twin** (T-8): ESM, node ≥20.19, `mqtt` ^5, `yargs` ^17, eslint + prettier, `node:test`; `lib/{payload,log,install,hadiscovery}.js` copied and kept in sync. Third core-lib extraction candidate.                                                                                                                                                                                         |
+| W-4  | **Normalised vocabulary** on friendly topics (`play_state`, `source`, `repeat`/`shuffle`, `output`); raw `mode`/`loop` numbers and UPnP strings never leak. Raw passthrough only via `--raw-set`.                                                                                                                                                                                                        |
+| W-5  | **Position interpolated locally**, published not retained at `--position-interval` (0 = off); `duration`/`position`/`seek` in seconds.                                                                                                                                                                                                                                                                   |
+| W-6  | ~~Multiroom v1 local-only~~ → superseded by W-12.                                                                                                                                                                                                                                                                                                                                                        |
+| W-7  | **HA discovery** = entity bundle (§3.10); MQTT-media-player payload once fleet OQ-17/22 is decided.                                                                                                                                                                                                                                                                                                      |
+| W-8  | → W-10.                                                                                                                                                                                                                                                                                                                                                                                                  |
+| W-9  | **Callback (OQ-30)**: host auto-detected via a connected UDP socket, `--callback-host` override; port ephemeral, `--callback-port` to pin, `--install` writes a deterministic port; missing initial NOTIFY within 30 s → one `warn`, polling mode, keep retrying with backoff.                                                                                                                           |
+| W-10 | **`connected` (OQ-32)**: `2` = HTTP API reachable. UPnP health is the separate item `status/upnp` (`events                                                                                                                                                                                                                                                                                               | polling | off`); HA availability does not flap on subscription renewals. |
+| W-11 | **Polling (OQ-31)**: pywiim-style adaptive — events healthy: `getPlayerStatus` 30 s, `getStatusEx` 60 s; unhealthy/`--no-upnp`: `--poll-interval` (1 s) playing, 5 s idle; `getMetaInfo` on track change. Misses detected by comparing poll vs event state force a re-subscribe.                                                                                                                         |
+| W-12 | **Multiroom (OQ-33)**: a slave instance polls its master's API directly and mirrors the master's track/play items onto its own topics; `join`/`leave`/`ungroup`/`kick` issued to whichever device the API requires. No cross-instance MQTT coupling. `join` by instance name: OQ-43.                                                                                                                     |
+| W-13 | **Album art (OQ-34)**: `album_art` URL as reported; `--album-art-data` additionally publishes the bytes retained on `status/album_art_data` for HA `image`/displays. No resizing, no HTTP proxy.                                                                                                                                                                                                         |
+| W-14 | **Presets (OQ-36)**: `set/preset` accepts 1..`preset_max` (from `GetKeyMapping.MaxNumber`, fallback 12) or a name from `preset_list`; `MCUKeyShortClick:<n>` for all of them (verify 13–20 on the Pro, see §5).                                                                                                                                                                                          |
+| W-15 | **Verify after set (OQ-37)**: every successful set schedules a targeted re-read of the `verify` items 500 ms later; if the value did not change, `warn` ("set had no effect"). The re-read value is published like any poll result.                                                                                                                                                                      |
+| W-16 | **Clearing (OQ-38)**: track items cleared on `play_state = stopped` and on `source` change; kept while paused.                                                                                                                                                                                                                                                                                           |
+| W-18 | **1.0.0 = core port (2026-08-26)**: config, MQTT, `{val, ts, lc}` (default on), `info`, `maintenance`, discovery publishing, installer and logging from mqtt-interfaces-core 0.6; `get/<x>` → `set/refresh`; `--probe` dropped (would be an instance option in the schema); `--address` mandatory. Status/set items, HA device id and unique ids unchanged. Supersedes the "lgtv2mqtt twin" part of W-3. |
+| W-17 | **0.1.0 scope**: items in §3.9 incl. presets 1–20 and multiroom status/commands. EQ, audio output, sleep timer, LED, max volume, device name, queue control → 0.2.0. `--api-url` ships in 0.1.0 (it is a five-line escape hatch, no auto-probe, no non-WiiM support claims).                                                                                                                             |
 
 ---
 
@@ -601,17 +625,27 @@ shuffle|seek|next`, presets 13–20 (W-14), Spotify Connect + AirPlay + Tidal
 - [ ] Queue: `queue` (JSON via `BrowseQueue`, on `get/queue` only), `set/queue_index`.
 - [ ] OQ-43 `join` by instance name, OQ-39 band EQ, OQ-41 alarms.
 
-### 1.0.0
+### 1.0.0 — on mqtt-interfaces-core (done 2026-08-26, W-18)
+
+- [x] Ported to mqtt-interfaces-core 0.6.1: `parseConfig()` (shared options, `WIIM2MQTT_*`,
+      `MQTT_*` fallback, `--config-schema` with `x-env`/`x-secret`), `createAdapter()`
+      (connected/status/info/maintenance/discovery/shutdown), `createInstaller()` with the
+      callback-port hook, core logger and payload helpers. `mqtt`/`yargs` no longer direct deps.
+- [x] `{val, ts, lc}` payloads by default, `<name>/set/refresh` replaces `get/<x>`, `--probe`
+      removed, `mqttInterfaces` field + `mqtt-interfaces` keyword, `deploy` script, README /
+      CHANGELOG / AGENTS.md on the fleet conventions, tests for schema, CLI, installer, payloads.
+- [ ] Deploy as `wiim2mqtt@hobbyraum` (re-run `--install` once: the unit changes, the env file
+      and callback port are kept); switch the Node-RED dashboard to the `{val, ts, lc}` payloads
+      or set `WIIM2MQTT_JSON_PAYLOADS=false`; check the instance in she's Services page.
+
+### Later
 
 - [ ] Dumps from other models (Mini/Amp/Ultra) → `SOURCES`/`OUTPUTS` completed (OQ-35).
 - [ ] MQTT media player payload (fleet OQ-17/OQ-22).
 - [ ] Remove `prior-art/`.
-
-### After 1.0 — fleet
-
-- [ ] Migrate to the core lib (maintenance topics, shared logger, B-3 broker env,
-      B-2 discovery hints: `mdns _linkplay._tcp`, `ssdp urn:schemas-upnp-org:device:
-MediaRenderer:1` + `PlayQueue` service check, `tcp 443 getStatusEx`).
+- [ ] Fleet B-2 discovery hints for the catalog: `mdns _linkplay._tcp`,
+      `ssdp urn:schemas-upnp-org:device:MediaRenderer:1` + `PlayQueue` service check,
+      `tcp 443 getStatusEx` — once the core defines the field.
 
 ---
 

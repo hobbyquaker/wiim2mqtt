@@ -1,6 +1,6 @@
 {
   "name": "wiim2mqtt",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "description": "Interface between WiiM (LinkPlay) audio streamers and MQTT, with Home Assistant discovery",
   "type": "module",
   "main": "index.js",
@@ -21,7 +21,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write . && eslint --fix .",
     "test": "node --test",
-    "test:watch": "node --test --watch"
+    "test:watch": "node --test --watch",
+    "deploy": "bash deploy.sh"
   },
   "repository": {
     "type": "git",
@@ -31,6 +32,7 @@
     "mqtt",
     "smarthome",
     "mqtt-smarthome",
+    "mqtt-interfaces",
     "home-automation",
     "home-assistant",
     "wiim",
@@ -45,10 +47,17 @@
     "url": "https://github.com/hobbyquaker/wiim2mqtt/issues"
   },
   "homepage": "https://github.com/hobbyquaker/wiim2mqtt",
+  "mqttInterfaces": {
+    "spec": "2.0",
+    "envPrefix": "WIIM2MQTT",
+    "needs": [
+      "network-host"
+    ],
+    "serviceExtra": []
+  },
   "dependencies": {
     "fast-xml-parser": "^4.5.0",
-    "mqtt": "^5.5.0",
-    "yargs": "^17.7.2"
+    "mqtt-interfaces-core": "^0.6.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
