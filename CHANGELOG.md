@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- **Finding the device**: `--discover` searches for UPnP media renderers (SSDP) and keeps the
+  ones whose description names LinkPlay — printing the device's name, model and address;
+  `--discover-json` for JSON, `--discover-timeout` for how long it listens. `-a auto` runs the
+  same scan at start and uses what it found, refusing to start when none or several answer.
+- `--discover-address` for a WiiM on another VLAN, which SSDP does not reach: name the device or
+  a range, and port 49152 is checked over TCP instead.
+
+### Changed
+
+- Requires mqtt-interfaces-core ^0.9.0 (the scanning lives there).
+
 ## 1.0.2
 
 - mqtt-interfaces-core 0.8: the instance publishes `<name>/maintenance/stats` (memory, CPU share, event loop lag) every 60 s — `--stats-interval`, 0 = off; she shows it on the Instances tab.

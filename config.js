@@ -11,7 +11,7 @@ export const OPTIONS = {
     address: {
         alias: 'a',
         type: 'string',
-        describe: 'ip or hostname of the wiim',
+        describe: 'ip or hostname of the wiim, or "auto" to find it on the network (see --discover)',
         demandOption: true,
     },
     'api-url': {
@@ -86,8 +86,10 @@ export function parse(overrides = {}) {
         pkg,
         options: OPTIONS,
         defaults: {name: 'wiim'},
+        discovery: true,
         check,
         examples: [
+            ['$0 --discover', 'find wiim devices on the network and exit'],
             ['$0 -a 192.168.1.30 -u mqtt://broker', 'run in the foreground'],
             [
                 'sudo $0 --install -n wiim-living -a 192.168.1.30 -u mqtt://broker',

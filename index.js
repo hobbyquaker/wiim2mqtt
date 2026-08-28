@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import {createAdapter} from 'mqtt-interfaces-core';
+import {createAdapter, createLogger, runDiscovery, autoAddress} from 'mqtt-interfaces-core';
 import config, {apiUrlOf} from './config.js';
 import pkg from './package.json' with {type: 'json'};
 import {handle as handleInstall} from './lib/install.js';
@@ -9,8 +9,29 @@ import {discoveryModel} from './lib/hadiscovery.js';
 import {HttpApi} from './lib/api.js';
 import {UpnpClient} from './lib/upnp.js';
 import {Device} from './lib/device.js';
+import {discoveryHint} from './lib/discovery.js';
 
 handleInstall(config); // --install / --uninstall never reach the rest
+
+/*
+ * finding the device (core B-2): --discover prints every UPnP renderer whose description says
+ * LinkPlay, --address auto uses it when exactly one does. Both run before the adapter exists,
+ * so discovery gets its own logger.
+ */
+if (config.discover || config.address === 'auto') {
+    const discoveryLog = createLogger({envPrefix: config.$envPrefix || 'WIIM2MQTT', level: config.verbosity});
+    const hint = discoveryHint();
+    if (config.discover) {
+        await runDiscovery({hint, config, log: discoveryLog}); // prints and exits
+    }
+    try {
+        config.address = await autoAddress(hint, {config, log: discoveryLog});
+    } catch (err) {
+        // none, or several wiims in the house: bridging the wrong one is worse than not starting
+        discoveryLog.error('--address auto:', err.message);
+        process.exit(1);
+    }
+}
 
 const apiUrl = apiUrlOf(config);
 

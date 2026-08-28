@@ -125,6 +125,43 @@ the host, installs it under `/usr/local/lib/node_modules/wiim2mqtt` and restarts
 `wiim2mqtt@<name>` service there (`SERVICE`, `REMOTE_DIR`, `SKIP_TESTS` env vars, see the
 script). Install the service once with `--install` first.
 
+## Finding the device
+
+```
+wiim2mqtt --discover
+```
+
+sends an SSDP M-SEARCH for UPnP media renderers and reads the description each answer points at,
+keeping the ones LinkPlay built:
+
+```
+172.16.23.189  Hobbyraum-WiiM  WiiM Pro Plus Receiver  [upnp]  (ssdp)
+```
+
+The name is the one you gave the device in the WiiM app. `--discover-json` prints the same as
+JSON (with the UDN and the description URL). `-a auto` runs the scan at start and uses what it
+found, refusing to start when none or more than one device answers rather than bridging the
+wrong speaker:
+
+```
+wiim2mqtt -a auto -u mqtt://broker
+```
+
+A neighbour's TV or a Sonos answers the same M-SEARCH; only a description naming LinkPlay (or
+WiiM) is kept, so those are dropped rather than reported.
+
+SSDP is link-local — it does not cross a router. For a WiiM on another VLAN, name it or the range
+it is in; port 49152 (the description) is checked over TCP, which routes fine:
+
+```
+wiim2mqtt --discover --discover-address 172.16.20.30
+wiim2mqtt --discover --discover-address 172.16.20.0/24
+```
+
+The scanning itself lives in
+[mqtt-interfaces-core](https://github.com/hobbyquaker/mqtt-interfaces-core); this adapter only
+declares the search and what counts as a WiiM ([lib/discovery.js](lib/discovery.js)).
+
 ## Topics
 
 `<name>` defaults to `wiim`.
