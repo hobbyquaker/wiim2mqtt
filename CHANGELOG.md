@@ -11,6 +11,11 @@
 - `--discover-address` for a WiiM on another VLAN, which SSDP does not reach: name the device or
   a range, and port 49152 is checked over TCP instead.
 
+- `-a auto` takes the device's dns name when it has one that round-trips, so a new dhcp lease does
+  not break the instance; `--discover-ip` pins the address. `--install -a auto` persists what was
+  found instead of scanning on every service start.
+- `--config-schema` marks `address` with `x-discover: "network"` for she's Add-instance flow.
+
 ### Changed
 
 - Requires mqtt-interfaces-core ^0.9.0 (the scanning lives there).

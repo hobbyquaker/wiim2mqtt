@@ -6,6 +6,7 @@
 
 import {parseConfig} from 'mqtt-interfaces-core';
 import pkg from './package.json' with {type: 'json'};
+import {discoveryHint} from './lib/discovery.js';
 
 export const OPTIONS = {
     address: {
@@ -13,6 +14,7 @@ export const OPTIONS = {
         type: 'string',
         describe: 'ip or hostname of the wiim, or "auto" to find it on the network (see --discover)',
         demandOption: true,
+        discover: true,
     },
     'api-url': {
         type: 'string',
@@ -86,7 +88,7 @@ export function parse(overrides = {}) {
         pkg,
         options: OPTIONS,
         defaults: {name: 'wiim'},
-        discovery: true,
+        discovery: discoveryHint(),
         check,
         examples: [
             ['$0 --discover', 'find wiim devices on the network and exit'],

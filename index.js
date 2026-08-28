@@ -11,12 +11,11 @@ import {UpnpClient} from './lib/upnp.js';
 import {Device} from './lib/device.js';
 import {discoveryHint} from './lib/discovery.js';
 
-handleInstall(config); // --install / --uninstall never reach the rest
-
 /*
  * finding the device (core B-2): --discover prints every UPnP renderer whose description says
- * LinkPlay, --address auto uses it when exactly one does. Both run before the adapter exists,
- * so discovery gets its own logger.
+ * LinkPlay, --address auto uses it when exactly one does — its dns name if it has one. Before
+ * the installer on purpose: `--install -a auto` persists what was found rather than scanning on
+ * every service start. The adapter does not exist yet, so discovery gets its own logger.
  */
 if (config.discover || config.address === 'auto') {
     const discoveryLog = createLogger({envPrefix: config.$envPrefix || 'WIIM2MQTT', level: config.verbosity});
@@ -32,6 +31,8 @@ if (config.discover || config.address === 'auto') {
         process.exit(1);
     }
 }
+
+handleInstall(config); // --install / --uninstall never reach the rest
 
 const apiUrl = apiUrlOf(config);
 
