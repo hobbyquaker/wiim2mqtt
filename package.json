@@ -1,7 +1,7 @@
 {
   "name": "wiim2mqtt",
-  "version": "1.0.0",
-  "description": "Interface between WiiM (LinkPlay) audio streamers and MQTT, with Home Assistant discovery",
+  "version": "1.0.1",
+  "description": "Interface between WiiM (LinkPlay) audio streamers and MQTT",
   "type": "module",
   "main": "index.js",
   "preferGlobal": true,
@@ -51,7 +51,7 @@
     "spec": "2.0",
     "envPrefix": "WIIM2MQTT",
     "needs": [
-      "network-host"
+      "network"
     ],
     "serviceExtra": []
   },

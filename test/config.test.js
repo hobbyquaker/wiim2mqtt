@@ -135,6 +135,6 @@ describe('config schema', () => {
         assert.equal(schema['x-adapter'].envPrefix, 'WIIM2MQTT');
         assert.deepEqual(schema['x-adapter'].mqttInterfaces, pkg.mqttInterfaces);
         assert.equal(pkg.mqttInterfaces.spec, '2.0');
-        assert.deepEqual(pkg.mqttInterfaces.needs, ['network-host']);
+        assert.deepEqual(pkg.mqttInterfaces.needs, ['network']);
     });
 });
