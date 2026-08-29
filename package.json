@@ -1,6 +1,6 @@
 {
   "name": "wiim2mqtt",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Interface between WiiM (LinkPlay) audio streamers and MQTT",
   "type": "module",
   "main": "index.js",
@@ -57,7 +57,7 @@
   },
   "dependencies": {
     "fast-xml-parser": "^4.5.0",
-    "mqtt-interfaces-core": "^0.6.1"
+    "mqtt-interfaces-core": "^0.8.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
