@@ -32,7 +32,7 @@ describe('discoveryModel', () => {
         });
         assert.deepEqual(payload.o, {name: 'wiim2mqtt', sw: '1.0.0', url: pkg.homepage});
         assert.equal(payload.avty[0].t, 'wiim/connected');
-        assert.match(payload.avty[0].avty_tpl, />= 2/);
+        assert.match(payload.avty[0].val_tpl, />= 2/);
         assert.equal(payload.cmps, m.components);
     });
 
