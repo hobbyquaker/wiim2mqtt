@@ -1,5 +1,6 @@
 # wiim2mqtt
 
+[![mqtt-smarthome](https://img.shields.io/badge/mqtt-smarthome-blue.svg)](https://github.com/mqtt-smarthome/mqtt-smarthome)
 [![npm](https://img.shields.io/npm/v/wiim2mqtt.svg)](https://www.npmjs.com/package/wiim2mqtt)
 [![CI](https://github.com/hobbyquaker/wiim2mqtt/actions/workflows/ci.yml/badge.svg)](https://github.com/hobbyquaker/wiim2mqtt/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
