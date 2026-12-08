@@ -121,6 +121,8 @@ describe('Device against the mock', () => {
         await until(() => device.get('play_state') === 'stopped');
         assert.equal(device.get('title'), '');
         assert.equal(device.get('album_art'), '');
+        // album_art_url keeps the last cover: an image entity cannot take an empty URL
+        assert.equal(device.get('album_art_url'), 'http://art.example/cover.jpg');
         assert.equal(device.get('sample_rate'), null);
         assert.equal(device.get('duration'), 0);
         changes = [];

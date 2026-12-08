@@ -54,7 +54,7 @@ describe('discoveryModel', () => {
         assert.equal(c.button_play.pl_prs, 'true');
         assert.equal(c.button_play.stat_t, undefined);
         assert.equal(c.album_art.p, 'image');
-        assert.equal(c.album_art.url_topic, 'wiim/status/album_art');
+        assert.equal(c.album_art.url_topic, 'wiim/status/album_art_url');
         assert.equal(c.album_art.url_tpl, '{{ value_json.val }}');
         assert.equal(c.album_art.stat_t, undefined);
         assert.equal(c.preset, undefined);
@@ -89,6 +89,26 @@ describe('discoveryModel', () => {
         assert.equal(c.update.val_tpl, '{{ value_json.val | to_json }}');
     });
 
+    test('album art: an empty URL never reaches the image entity, which is unavailable without a cover', () => {
+        const art = model().components.album_art;
+        // the URL topic is the one that never goes empty; album_art itself only drives availability
+        assert.equal(art.url_topic, 'wiim/status/album_art_url');
+        assert.equal(art.avty_mode, 'all');
+        assert.equal(art.avty.length, 2);
+        assert.equal(art.avty[0].t, 'wiim/connected');
+        assert.deepEqual(art.avty[1], {
+            t: 'wiim/status/album_art',
+            val_tpl: "{{ 'online' if value_json.val else 'offline' }}",
+        });
+        // only the keys Home Assistant's availability list schema allows
+        for (const entry of art.avty) {
+            assert.deepEqual(Object.keys(entry).sort(), ['t', 'val_tpl']);
+        }
+        const plain = model({}, {jsonPayloads: false}).components.album_art;
+        assert.equal(plain.url_tpl, undefined);
+        assert.equal(plain.avty[1].val_tpl, "{{ 'online' if value else 'offline' }}");
+    });
+
     test('plain payloads drop the value templates; album art data switches to the image topic', () => {
         const c = model({firmware: '1'}, {jsonPayloads: false, albumArtData: true}).components;
         assert.equal(c.volume.val_tpl, undefined);
@@ -97,6 +117,7 @@ describe('discoveryModel', () => {
         assert.equal(c.album_art.cont_type, 'image/jpeg');
         assert.equal(c.album_art.url_topic, undefined);
         assert.equal(c.album_art.url_tpl, undefined);
+        assert.equal(c.album_art.avty, undefined);
     });
 
     test('unique ids are stable (0.1 compatible), distinct and slash-free', () => {

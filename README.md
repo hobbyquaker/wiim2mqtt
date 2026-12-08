@@ -198,6 +198,7 @@ the plain value (lists as JSON arrays).
 | `volume`                                                                            | int      | yes | 0–100                                                                                                                                                                       |
 | `mute`                                                                              | bool     | yes |                                                                                                                                                                             |
 | `title`, `artist`, `album`, `album_art`                                             | string   |     | empty while stopped; `album_art` is the URL the device reports                                                                                                              |
+| `album_art_url`                                                                     | string   |     | the last cover URL; unlike `album_art` it never goes empty (the source of the Home Assistant image entity)                                                                  |
 | `album_art_data`                                                                    | bytes    |     | the cover image itself (raw bytes, not JSON), only with `--album-art-data`                                                                                                  |
 | `quality`, `sample_rate`, `bit_depth`, `bitrate`, `origin_source`                   | mixed    |     | e.g. `LOSSLESS`, `44100`, `16`, `1411`, `Tidal` (depends on the source)                                                                                                     |
 | `duration`                                                                          | int      |     | seconds                                                                                                                                                                     |
@@ -255,7 +256,8 @@ MQTT discovery is on by default (HA ≥ 2024.11, device-based discovery). The Wi
 as one device with: volume (number), mute and shuffle (switches), source / repeat / preset
 (selects), play/pause/stop/next/previous buttons, sensors for play state, title, artist,
 album, quality, sample rate, bit depth, bitrate, an album art image entity, a firmware
-update entity and diagnostic sensors. Availability follows `<name>/connected`.
+update entity and diagnostic sensors. Availability follows `<name>/connected`; the album art
+image is also unavailable while `album_art` is empty (nothing playing, or no cover).
 
 `--no-ha-discovery` disables discovery and removes the device announcement on startup;
 `--ha-prefix` changes the discovery prefix. HA has no MQTT media player platform; a payload
