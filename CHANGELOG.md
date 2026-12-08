@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.2
+
+### Fixed
+
+- **Home Assistant logged "Invalid image URL" every time playback stopped.** The album art image
+  entity read its URL from `status/album_art`, which is empty while nothing plays (or the track
+  has no cover); Home Assistant refuses an empty URL, logs an error and keeps showing the last
+  cover. The entity now reads the URL from the new `status/album_art_url`, which carries the last
+  cover URL and never goes empty, and is unavailable while `album_art` is empty — no error, and no
+  stale cover shown as current. `status/album_art` itself is unchanged.
+
+### Added
+
+- `status/album_art_url` (retained): the last cover URL the device reported; unlike `album_art` it
+  is not cleared when playback stops.
+
 ## 1.1.1
 
 ### Fixed
