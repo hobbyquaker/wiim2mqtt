@@ -60,6 +60,30 @@ describe('parsers', () => {
         );
     });
 
+    test('entities in SOAP values and the description are decoded exactly once', () => {
+        const soap = (value) =>
+            parseSoapResponse(
+                `<s:Envelope xmlns:s="s"><s:Body><u:XResponse xmlns:u="u"><V>${value}</V></u:XResponse></s:Body></s:Envelope>`,
+                'X',
+            ).V;
+        assert.equal(soap('Tom &amp; Jerry&#39;s &#x22;Song&#x22;'), 'Tom & Jerry\'s "Song"');
+        assert.equal(soap('&lt;t&gt;A &amp;amp; B &amp;#39;C&amp;#39;&lt;/t&gt;'), '<t>A &amp; B &#39;C&#39;</t>');
+        assert.equal(soap('007'), '007');
+        assert.equal(soap('1e5'), '1e5');
+        const named = DESCRIPTION.replace('Hobbyraum', 'Kid&#39;s &amp; Co');
+        assert.equal(parseDescription(named, 'http://10.0.0.2:49152').friendlyName, "Kid's & Co");
+    });
+
+    test('a SOAP value with thousands of escaped characters', () => {
+        const queue = '<Key1><Name>A &amp; B</Name></Key1>'.repeat(1000);
+        const escaped = queue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const r = parseSoapResponse(
+            `<s:Envelope xmlns:s="s"><s:Body><u:XResponse xmlns:u="u"><QueueContext>${escaped}</QueueContext></u:XResponse></s:Body></s:Envelope>`,
+            'X',
+        );
+        assert.equal(r.QueueContext, queue);
+    });
+
     test('detectLocalAddress for loopback', async () => {
         assert.equal(await detectLocalAddress('127.0.0.1'), '127.0.0.1');
     });

@@ -56,7 +56,7 @@
     "serviceExtra": []
   },
   "dependencies": {
-    "fast-xml-parser": "^4.5.0",
+    "fast-xml-parser": "^5.12.2",
     "mqtt-interfaces-core": "^0.15.2"
   },
   "devDependencies": {

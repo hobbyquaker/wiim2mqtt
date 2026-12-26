@@ -60,6 +60,17 @@ describe('parseMetadata', () => {
         assert.equal(t.quality, 'LOSSLESS');
     });
 
+    test('numeric and named entities, umlauts, emoji and digits in titles', () => {
+        const title = (text) => parseMetadata(DIDL.replace('Blue &amp; Green', text)).title;
+        assert.equal(title('Don&#39;t &#x22;Stop&#x22;'), 'Don\'t "Stop"');
+        assert.equal(title('&copy; 2020 &#128512;'), '© 2020 😀');
+        assert.equal(title('Für Elise 🎵'), 'Für Elise 🎵');
+        assert.equal(title('&unknown; x'), '&unknown; x');
+        assert.equal(title('007'), '007');
+        assert.equal(title('1e5'), '1e5');
+        assert.equal(title('true'), 'true');
+    });
+
     test('json metadata', () => {
         const t = parseMetadata(
             JSON.stringify({title: 'J', artist: 'A', album: 'B', albumArtURI: 'u', 'song:rate_hz': '48000'}),
@@ -90,6 +101,23 @@ describe('LastChange / propertyset', () => {
         assert.equal(lc.LoopMode, '2');
         assert.equal(lc.RelativeTimePosition, '0:00:10');
         assert.equal(parseMetadata(lc.CurrentTrackMetaData).title, 'Blue & Green');
+    });
+
+    test('LastChange → escaped metadata keeps entities through every nesting level', () => {
+        const didl = DIDL.replace('Blue &amp; Green', 'Tom &amp; Jerry&#39;s').replace(
+            'https://i.scdn.co/image/abc',
+            'http://10.0.0.2/art?a=1&amp;b=2',
+        );
+        const event = `<Event><InstanceID val="0"><CurrentTrackMetaData val="${escape(didl)}"/></InstanceID></Event>`;
+        const vars = parsePropertySet(
+            `<e:propertyset xmlns:e="e"><e:property><LastChange>${escape(event)}</LastChange></e:property></e:propertyset>`,
+        );
+        assert.equal(vars.LastChange, event);
+        const lc = parseLastChange(vars.LastChange);
+        assert.equal(lc.CurrentTrackMetaData, didl);
+        const track = parseMetadata(lc.CurrentTrackMetaData);
+        assert.equal(track.title, "Tom & Jerry's");
+        assert.equal(track.albumArt, 'http://10.0.0.2/art?a=1&b=2');
     });
 
     test('RenderingControl keeps the Master channel only', () => {
