@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.3
+
+### Security
+
+- **`ws` 8.23.4 and `ip-address` 10.7.8 in the Docker image.** The versions locked until now have
+  known vulnerabilities; the one rated high is memory exhaustion in `ws` through unbounded automatic
+  pong responses ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)). The
+  practical risk is small: both packages come in through the MQTT client, `ws` is used only
+  when the broker URL is `ws://` or `wss://` and then talks to your own broker only, `ip-address` only
+  behind a SOCKS proxy. A new installation from npm already resolves the fixed versions; an existing
+  one gets them when it is updated to this release.
+- **`fast-xml-parser` 5 instead of 4**, for npm installations and the Docker image. The two known
+  vulnerabilities of the older versions
+  ([GHSA-7cfw-w2rf-f3jc](https://github.com/advisories/GHSA-7cfw-w2rf-f3jc),
+  [GHSA-474x-hrwr-fgx4](https://github.com/advisories/GHSA-474x-hrwr-fgx4)) are in functions this
+  adapter does not use (XML validation and `stopNodes`), so it was not affected; `npm audit` no
+  longer reports them.
+
+### Fixed
+
+- A UPnP answer or event with more than 1000 escaped characters (a long preset list, for example)
+  was refused with "Entity expansion limit exceeded", a limit of `fast-xml-parser` 4. It is read now.
+
+No topic or option changes. The recorded answers of a WiiM Pro Plus are read exactly as before.
+
 ## 1.1.2
 
 ### Fixed

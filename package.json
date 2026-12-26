@@ -1,6 +1,6 @@
 {
   "name": "wiim2mqtt",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Interface between WiiM (LinkPlay) audio streamers and MQTT",
   "type": "module",
   "main": "index.js",
